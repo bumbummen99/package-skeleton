@@ -1020,7 +1020,7 @@ class LaravelPackageSkeletonConfigurator
                 description: 'Automated changelog generation via GitHub releases',
                 manualSteps: [
                     'Create the release-note labels: `breaking`, `enhancement`, `bug`, `documentation`, `dependencies`, `maintenance`, `skip-changelog`, and `duplicate`.',
-                    'Review branch protection for `main` — changelog automation requires GitHub Actions to commit `CHANGELOG.md` after a release.',
+                    'Review branch protection for `master` — changelog automation requires GitHub Actions to commit `CHANGELOG.md` after a release.',
                 ],
             )->onRemove(
                 fn () => [
@@ -1822,8 +1822,8 @@ class LaravelPackageSkeletonConfigurator
                 '-m',
                 'Initial commit',
             ],
-            ['git', 'branch', '-M', 'main'],
-            ['git', 'push', '-u', 'origin', 'main'],
+            ['git', 'branch', '-M', 'master'],
+            ['git', 'push', '-u', 'origin', 'master'],
         ];
 
         foreach ($gitCommands as $gitCommand) {
